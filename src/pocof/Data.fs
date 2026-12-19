@@ -131,8 +131,6 @@ module LanguageExtension =
 
     let inline (||*>) struct (a, b) f = f a b
 
-    let inline fst' struct (a, _) = a
-
     let inline snd' struct (_, b) = b
 
 module Data =
