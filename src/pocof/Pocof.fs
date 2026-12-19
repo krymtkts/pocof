@@ -227,16 +227,20 @@ module Pocof =
         interface IDisposable with
             member __.Dispose() = event.Dispose()
 
-    [<TailCall>]
-    let rec render (buff: Screen.Buff) (handler: RenderHandler) =
-        match handler.Receive(block = true) with
+    let internal processRenderMessage (buff: Screen.Buff) message =
+        match message with
         | RenderMessage.None ->
             Logger.LogFile [ "render received RenderMessage.None." ]
             // NOTE: for backward compatibility. fallback to continue rendering loop.
-            render buff handler
-        | RenderMessage.Received RenderEvent.Quit -> ()
+            true
+        | RenderMessage.Received RenderEvent.Quit -> false
         | RenderMessage.Received(RenderEvent.Render(state, entries, props)) ->
             entries.Value |> buff.WriteScreen state props.Value
+            true
+
+    [<TailCall>]
+    let rec render (buff: Screen.Buff) (handler: RenderHandler) =
+        if handler.Receive(block = true) |> processRenderMessage buff then
             render buff handler
 
     let stopUpstreamCommandsException (exp: Type) (cmdlet: Cmdlet) : Exception | null =

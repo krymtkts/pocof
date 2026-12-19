@@ -32,6 +32,10 @@
     <Compile Include="Library.fs" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="pocof.Test" />
+  </ItemGroup>
+
   <Target Name="CopyStaticFilesToPublishRoot" AfterTargets="Publish">
     <ItemGroup>
       <StaticFiles Include="pocof.psm1;pocof.psd1;pocof-Help.xml" />
