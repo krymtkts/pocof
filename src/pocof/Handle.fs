@@ -38,14 +38,7 @@ module Handle =
     [<Literal>]
     let wordDelimiters = ";:,.[]{}()/\\|!?^&*-=+'\"–—―"
 
-    let
-#if !DEBUG
-        inline
-#endif
-        private isWordDelimiter
-            (wordDelimiters: string)
-            (c: char)
-            =
+    let inline private isWordDelimiter (wordDelimiters: string) (c: char) =
         Char.IsWhiteSpace c || wordDelimiters.IndexOf(c) >= 0
 
     // TODO: measure functions should correct the invalid cursor position.
