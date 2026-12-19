@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <Compile Include="Collections.fs" />
+    <Compile Include="Debug.fs" />
     <Compile Include="Data.fs" />
     <Compile Include="Keys.fs" />
     <Compile Include="Screen.fs" />
