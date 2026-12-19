@@ -125,6 +125,9 @@ Task UnitTest {
                 ''
             )
         }
+        # NOTE: With optimization disabled, F# can retain calls to inline helpers so coverage tools can measure their bodies.
+        #       A probe retained the call with SDK 10.0.405 and expanded it with 10.0.303.
+        #       This lets our Debug builds measure those helpers without conditional inline directives.
         dotnet test --project "./src/${ModuleName}.Test/${ModuleName}.Test.fsproj" `
             -p:TestTargetFramework=$_ `
             --results-directory "${TestResultsRootPath}" `
