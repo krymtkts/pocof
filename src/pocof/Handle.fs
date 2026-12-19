@@ -330,24 +330,24 @@ module Handle =
             | _ ->
                 let candidate = Seq.head candidates
                 let struct (basePosition, head, tail) = splitQuery state keyword candidate
-#if DEBUG
+
                 Logger.LogFile
                     [
                         $"Search keyword '{keyword}' head '{head}' candidate '{candidate}' tail '{tail}'"
                     ]
-#endif
+
                 buildValues head candidate tail keyword (candidates |> Seq.cycle) basePosition context
         | PropertySearch.Rotate(keyword, candidates) ->
             let cur = candidates |> Seq.head
             let candidates = candidates |> Seq.tail
             let next = candidates |> Seq.head
             let struct (basePosition, head, tail) = splitQuery state cur next
-#if DEBUG
+
             Logger.LogFile
                 [
                     $"Rotate keyword '{keyword}' head '{head}' cur '{cur}' next '{next}' tail '{tail}'"
                 ]
-#endif
+
             buildValues head next tail keyword candidates basePosition context
 
     let invokeAction
