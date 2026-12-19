@@ -414,6 +414,17 @@ let tests_render =
         "render"
         [
 
+            test "When a receive is empty, should continue rendering" {
+                let rui = new MockRawUI()
+
+                use buff =
+                    Screen.init (fun _ -> rui) (fun _ -> Seq.empty) Layout.BottomUpHalf prompt
+
+                Pocof.RenderMessage.None
+                |> Pocof.processRenderMessage buff
+                |> Expect.isTrue "an empty receive should not stop the render loop"
+            }
+
             test "When handler has render events followed by quit, should render both and stop" {
                 use handler = new Pocof.RenderHandler()
                 let rui = new MockRawUI()
