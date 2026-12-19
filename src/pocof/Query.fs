@@ -69,13 +69,7 @@ module Query =
         let mutable acc = []
         let mutable pendingProp: string voption = ValueNone
 
-        let
-#if !DEBUG
-            inline
-#endif
-            skipWhitespace
-                (startIndex: int)
-                =
+        let inline skipWhitespace (startIndex: int) =
             let mutable j = startIndex
 
             while j < len && Char.IsWhiteSpace input[j] do
@@ -83,13 +77,7 @@ module Query =
 
             j
 
-        let
-#if !DEBUG
-            inline
-#endif
-            nextToken
-                (startIndex: int)
-                =
+        let inline nextToken (startIndex: int) =
             let mutable j = startIndex
 
             while j < len && not (Char.IsWhiteSpace input[j]) do
