@@ -414,54 +414,34 @@ let tests_render =
         "render"
         [
 
-            test "When handler has a quit event, should return ContinueProcessing.StopUpstreamCommands" {
-                let config: InternalConfig =
-                    {
-                        NotInteractive = false
-                        Layout = Layout.BottomUpHalf
-                        Keymaps = Keys.defaultKeymap
-                        WordDelimiters = ";:,.[]{}()/\\|!?^&*-=+'\"–—―"
-                        Prompt = prompt
-                        PromptLength = prompt |> String.length
-                        Properties = []
-                        PropertiesMap = Map []
-                    }
-
-                let handler = new Pocof.RenderHandler()
-
-                async {
-                    Thread.Sleep 300
-
-                    (state, lazy PSeq.empty, lazy Error "error")
-                    |> Pocof.RenderEvent.Render
-                    |> handler.Publish
-
-                    Thread.Sleep 300
-
-                    (state, lazy PSeq.empty, lazy Ok(seq { "Value" }))
-                    |> Pocof.RenderEvent.Render
-                    |> handler.Publish
-
-                    (state, lazy PSeq.empty, lazy Ok(seq { "Value" }))
-                    |> Pocof.RenderEvent.Render
-                    |> handler.Publish
-
-                    Thread.Sleep 300
-
-                    Pocof.RenderEvent.Quit |> handler.Publish
-
-                    (state, lazy PSeq.empty, lazy Ok(seq { "Value" }))
-                    |> Pocof.RenderEvent.Render
-                    |> handler.Publish
-                }
-                |> Async.Start
-
+            test "When handler has render events followed by quit, should render both and stop" {
+                use handler = new Pocof.RenderHandler()
                 let rui = new MockRawUI()
-                let buff = Screen.init (fun _ -> rui) (fun _ -> Seq.empty) config.Layout prompt
 
-                // TODO: check if the rendering finished expectedly.
+                use buff =
+                    Screen.init (fun _ -> rui) (fun _ -> Seq.empty) Layout.BottomUpHalf prompt
+
+                let rendered = ResizeArray<string>()
+
+                let successfulProps =
+                    lazy
+                        (rendered.Add "success"
+                         handler.Publish Pocof.RenderEvent.Quit
+                         Ok(seq { "Value" }))
+
+                let errorProps =
+                    lazy
+                        (rendered.Add "error"
+
+                         handler.Publish(Pocof.RenderEvent.Render(state, lazy PSeq.empty, successfulProps))
+
+                         Error "error")
+
+                handler.Publish(Pocof.RenderEvent.Render(state, lazy PSeq.empty, errorProps))
                 Pocof.render buff handler
 
+                rendered
+                |> Expect.sequenceEqual "should render both updates before quitting" [ "error"; "success" ]
             }
 
         ]
