@@ -61,12 +61,11 @@ module Pocof =
         }
 
     let calculateWindowBeginningCursor (getLengthInBufferCells: string -> int) (state: QueryState) =
-#if DEBUG
         Logger.LogFile
             [
                 $"Cursor '{state.Cursor}' WindowBeginningCursor '{state.WindowBeginningCursor}' WindowWidth '{state.WindowWidth}'"
             ]
-#endif
+
         match state.WindowBeginningCursor > state.Cursor with
         | true -> state.Cursor
         | _ ->
@@ -98,12 +97,11 @@ module Pocof =
 
                     best
 
-#if DEBUG
             Logger.LogFile
                 [
                     $"WindowBeginningCursor '{wx}' Cursor '{state.Cursor}' WindowBeginningCursor '{state.WindowBeginningCursor}' WindowWidth '{state.WindowWidth}'"
                 ]
-#endif
+
             wx
 
     let private adjustQueryWindow (getLengthInBufferCells: string -> int) (state: InternalState) =
@@ -221,9 +219,7 @@ module Pocof =
             // NOTE: .NET does not raise an error, but it does not match the documentation.
             | 0 -> RenderMessage.None
             | c ->
-#if DEBUG
                 Logger.LogFile [ $"received {c} items." ]
-#endif
                 let items = Array.zeroCreate<RenderEvent> c
                 renderStack.TryPopRange items |> ignore
                 getLatestEvent items
@@ -235,9 +231,7 @@ module Pocof =
     let rec render (buff: Screen.Buff) (handler: RenderHandler) =
         match handler.Receive(block = true) with
         | RenderMessage.None ->
-#if DEBUG
             Logger.LogFile [ "render received RenderMessage.None." ]
-#endif
             // NOTE: for backward compatibility. fallback to continue rendering loop.
             render buff handler
         | RenderMessage.Received RenderEvent.Quit -> ()

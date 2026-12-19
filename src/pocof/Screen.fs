@@ -247,12 +247,11 @@ module Screen =
                     let maxLength = min remaining windowWidth
                     query.Substring(startIndex, maxLength)
 
-#if DEBUG
             Logger.LogFile
                 [
                     $"query '{q}' query length '{q.Length}' WindowBeginningCursor '{state.QueryState.WindowBeginningCursor}' WindowWidth '{state.QueryState.WindowWidth}'"
                 ]
-#endif
+
             fitStringToWidth state.QueryState.WindowWidth q q.Length
             ||*> fun adjustedQ -> buildQueryString state.QueryState adjustedQ
 
@@ -436,12 +435,10 @@ module Screen =
             let queryString = getQueryString state
             queryString |> __.WriteScreenLine width baseLine
 
-#if DEBUG
             Logger.LogFile
                 [
                     $"baseLine {baseLine}, firstLine {firstLine}, toHeight {toHeight}, screenHeight {screenHeight}"
                 ]
-#endif
 
             getInformationString width state props (PSeq.length entries)
             |> __.WriteScreenLine width firstLine

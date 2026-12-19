@@ -399,12 +399,11 @@ module Data =
                 let start = q.LastIndexOf(' ', c - 1) + 1
                 let count = c - start
 
-#if DEBUG
                 Logger.LogFile
                     [
                         $"Query '{state.Query}' Cursor '{state.Cursor}' start '{start}' count '{count}'"
                     ]
-#endif
+
                 if count < 1 || q[start] <> ':' then
                     PropertySearch.NoSearch
                 else
