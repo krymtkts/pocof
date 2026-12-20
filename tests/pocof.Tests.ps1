@@ -1,3 +1,7 @@
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'ret',
+    Justification = 'ForEach-Object initializes the hashtable in Begin and consumes it in Process and End.')]
+param ()
+
 Describe 'pocof' {
     Context 'pocof module' {
         It 'Given the pocof module, it should have a nonzero version' {
