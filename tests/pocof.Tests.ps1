@@ -1,3 +1,7 @@
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'ret',
+    Justification = 'ForEach-Object initializes the hashtable in Begin and consumes it in Process and End.')]
+param ()
+
 Describe 'pocof' {
     Context 'pocof module' {
         It 'Given the pocof module, it should have a nonzero version' {
@@ -151,15 +155,6 @@ Describe 'pocof' {
         Context 'with culture' -ForEach @(
             @{ Matcher = 'match'; Operator = 'or'; Query = '24-01' }
         ) {
-            BeforeEach {
-                $global:culture = [System.Threading.Thread]::CurrentThread.CurrentCulture
-                $global:testCulture = [System.Globalization.CultureInfo]::GetCultureInfo('en-US').Clone()
-                $global:testCulture.DateTimeFormat.ShortDatePattern = 'yyyy-MM-dd'
-                [System.Threading.Thread]::CurrentThread.CurrentCulture = $global:testCulture
-            }
-            AfterEach {
-                [System.Threading.Thread]::CurrentThread.CurrentCulture = $global:culture
-            }
             It "Given '<InputObject>', it keeps order as '<Expected>'." -TestCases @(
                 @{ InputObject = 1..12 | ForEach-Object {
                         Get-Date ('2024-{0:D2}-01' -f $_)
@@ -168,7 +163,17 @@ Describe 'pocof' {
                     ) ; Params = $BaseParam + $_
                 }
             ) {
-                $InputObject | Select-Pocof @Params | Should -BeExactly -ExpectedValue $Expected
+                $thread = [System.Threading.Thread]::CurrentThread
+                $originalCulture = $thread.CurrentCulture
+                $testCulture = [System.Globalization.CultureInfo]::GetCultureInfo('en-US').Clone()
+                $testCulture.DateTimeFormat.ShortDatePattern = 'yyyy-MM-dd'
+                try {
+                    $thread.CurrentCulture = $testCulture
+                    $InputObject | Select-Pocof @Params | Should -BeExactly -ExpectedValue $Expected
+                }
+                finally {
+                    $thread.CurrentCulture = $originalCulture
+                }
             }
         }
 

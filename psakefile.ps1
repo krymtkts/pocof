@@ -1,3 +1,19 @@
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'TargetFrameworks',
+    Justification = 'psake exposes this property to task script blocks.')]
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'ModuleManifestPath',
+    Justification = 'psake exposes this property to task script blocks.')]
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'TestResultsRootPath',
+    Justification = 'psake exposes this property to task script blocks.')]
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'ChangelogPath',
+    Justification = 'psake exposes this property to task script blocks.')]
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'FullChangelogUrl',
+    Justification = 'psake exposes this property to task script blocks.')]
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'ModuleManifest',
+    Justification = 'psake exposes this property to task script blocks.')]
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'set',
+    Justification = 'ForEach-Object initializes the set in Begin and consumes it in Process and End.')]
+param ()
+
 Properties {
     if (-not $Stage) {
         $Stage = 'Debug'
