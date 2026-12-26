@@ -1,4 +1,4 @@
-name: Build and Test on Pull Request
+name: CI (PR)
 
 on:
   pull_request:
